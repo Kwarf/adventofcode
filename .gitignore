@@ -24,3 +24,6 @@ obj/
 # F#
 .fake
 .ionide
+
+# Game Boy
+*.gb
