@@ -10,3 +10,7 @@ To build this you will need [GBDK-2020](https://github.com/gbdk-2020/gbdk-2020),
 ```
 
 ![Screenshot](screenshot.png)
+
+## YouTube video showing it running on actual hardware
+
+[![YouTube](https://img.youtube.com/vi/t5leKmZjYPE/hqdefault.jpg)](https://www.youtube.com/shorts/t5leKmZjYPE)
