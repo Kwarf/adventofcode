@@ -18,15 +18,24 @@ int main(void)
         }
     }
 
-    int squares = 0;
-    for (int edge_len = 1; edge_len < GRID_SIZE; edge_len++)
+    int part_one = 0;
+    int part_two = 0;
+    for (int dx = 1; dx < GRID_SIZE; dx++)
     {
-        for (int top = 0; top + edge_len < GRID_SIZE; top++)
+        for (int dy = 0; dx + dy < GRID_SIZE; dy++)
         {
-            row_t overlap = rows[top] & rows[top + edge_len];
-            squares += __builtin_popcountg(overlap & (overlap >> edge_len));
+            for (int top = 0; top + dx + dy < GRID_SIZE; top++)
+            {
+                int n = __builtin_popcountg((rows[top] >> dy) & (rows[top + dy] >> (dx + dy)) & rows[top + dx] & (rows[top + dx + dy] >> dx));
+                part_two += n;
+                if (dy == 0)
+                {
+                    part_one += n;
+                }
+            }
         }
     }
 
-    printf("The answer to the first part is: %i\n", squares);
+    printf("The answer to the first part is: %i\n", part_one);
+    printf("The answer to the second part is: %i\n", part_two);
 }
